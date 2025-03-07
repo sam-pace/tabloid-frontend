@@ -10,3 +10,6 @@ COPY . .
 RUN npm run build
 
 CMD ["npm", "start"]
+
+# IMPORTANT:
+# docker file is very large, usa multi-stage para reduzir o tamanho da imagem
