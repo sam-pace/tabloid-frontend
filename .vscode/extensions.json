@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "csstools.postcss",
+    "EditorConfig.EditorConfig",
+    "bradlc.vscode-tailwindcss",
+    "BracketPairColorDLW.bracket-pair-color-dlw",
+    "naumovs.color-highlight"
+  ]
+}
