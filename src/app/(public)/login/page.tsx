@@ -3,5 +3,5 @@ export default function Login() {
     <div>
       <h1>Faça login</h1>
     </div>
-  );
+  )
 }
