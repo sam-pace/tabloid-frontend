@@ -1,8 +1,8 @@
-"use client"
+'use client'
 
-import { AlertCircle } from "lucide-react"
-import { Button } from "../ui/button"
-import { Card, CardDescription, CardTitle } from "../ui/card"
+import { AlertCircle } from 'lucide-react'
+import { Button } from '../ui/button'
+import { Card, CardDescription, CardTitle } from '../ui/card'
 
 interface ErrorPageProps {
   onRetry: () => void;
@@ -26,7 +26,10 @@ export function ErrorPage({ onRetry }: ErrorPageProps) {
             novamente ou entre em contato conosco se o problema persistir.
           </CardDescription>
 
-          <Button onClick={onRetry} className="text-white cursor-pointer bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-xl px-10 py-6 text-center">
+          <Button
+            onClick={onRetry}
+            className="text-white cursor-pointer bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-xl px-10 py-6 text-center"
+          >
             Tentar Novamente
           </Button>
         </div>

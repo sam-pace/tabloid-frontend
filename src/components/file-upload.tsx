@@ -1,8 +1,8 @@
-"use client"
+'use client'
 
-import { useCallback, useState } from "react"
-import { useDropzone } from "react-dropzone"
-import { FileText, UploadCloud, X } from "lucide-react"
+import { useCallback, useState } from 'react'
+import { useDropzone } from 'react-dropzone'
+import { FileText, UploadCloud, X } from 'lucide-react'
 
 export default function FileUpload() {
   const [file, setFile] = useState<File | null>(null)
@@ -13,7 +13,7 @@ export default function FileUpload() {
     if (
       acceptedFiles.length > 0 &&
       acceptedFiles[0].type ===
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     ) {
       setFile(acceptedFiles[0])
       setProgress(0)
@@ -42,8 +42,8 @@ export default function FileUpload() {
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     accept: {
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
-        ".xlsx",
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': [
+        '.xlsx',
       ],
     },
     multiple: false,
@@ -93,7 +93,7 @@ export default function FileUpload() {
             />
           </div>
           <p className="text-xs text-gray-600 mt-1">
-            {uploading ? "Uploading..." : "Upload completo!"}
+            {uploading ? 'Uploading...' : 'Upload completo!'}
           </p>
         </div>
       )}

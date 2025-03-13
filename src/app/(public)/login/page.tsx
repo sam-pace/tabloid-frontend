@@ -1,13 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
-"use client";
+'use client'
 
-import LoginForm from "@/components/forms/login-form";
-import TabloidBadge from "@/components/svg/tabloid-badge";
-import TabloidLogo from "@/components/svg/tabloid-logo";
-import useMediaQuery from "@/hooks/use-media-query";
+import LoginForm from '@/components/forms/login-form'
+import TabloidBadge from '@/components/svg/tabloid-badge'
+import TabloidLogo from '@/components/svg/tabloid-logo'
+import useMediaQuery from '@/hooks/use-media-query'
 
 export default function Login() {
-  const isLargeScreen = useMediaQuery("(min-width: 1280px)");
+  const isLargeScreen = useMediaQuery('(min-width: 1280px)')
 
   return (
     <div className="flex min-h-screen">
@@ -24,9 +24,9 @@ export default function Login() {
       {/* Logo (visível sempre) */}
       <div className="xl:absolute xl:top-5 xl:left-5 flex-col justify-center top-10 left-30 absolute">
         <TabloidLogo
-          color={isLargeScreen ? "white" : "black"}
-          w={isLargeScreen ? "200" : "120"}
-          h={isLargeScreen ? "130" : "90"}
+          color={isLargeScreen ? 'white' : 'black'}
+          w={isLargeScreen ? '200' : '120'}
+          h={isLargeScreen ? '130' : '90'}
         />
       </div>
 
@@ -42,5 +42,5 @@ export default function Login() {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "lint:fix": "next lint --fix"
+    "format": "  npx eslint --fix ."
   },
   "dependencies": {
     "@hookform/resolvers": "4.1.3",

@@ -1,5 +1,5 @@
-import FileUpload from "@/components/file-upload";
-import Footer from "@/components/footer";
+import FileUpload from '@/components/file-upload'
+import Footer from '@/components/footer'
 
 export default function Home() {
   return (
@@ -8,8 +8,8 @@ export default function Home() {
       <FileUpload />
 
       <div className="flex flex-col min-h-screen">
-      <Footer/>
+        <Footer />
       </div>
     </main>
-  );
+  )
 }

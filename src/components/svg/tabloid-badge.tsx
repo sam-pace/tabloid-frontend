@@ -24,5 +24,5 @@ export default function TabloidBadge() {
         fill="#189650"
       />
     </svg>
-  );
+  )
 }

@@ -1,5 +1,5 @@
-3;
-export default function TabloidLogo({color, h, w}) {
+3
+export default function TabloidLogo({ color, h, w }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -29,5 +29,5 @@ export default function TabloidLogo({color, h, w}) {
         fill="#189650"
       />
     </svg>
-  );
+  )
 }
