@@ -1,6 +1,9 @@
+import React from 'react'
 import ErrorBoundary from '@/components/error/error-boundary'
 import './globals.css'
 import type { Metadata } from 'next'
+import { AuthProvider } from '@/context/auth-context'
+import { Toaster } from '@/components/ui/sonner'
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -14,9 +17,12 @@ export default function RootLayout({
 }>) {
   return (
     <ErrorBoundary>
-      <html lang="en">
-        <body>{children}</body>
-      </html>
+      <AuthProvider>
+        <html lang="en">
+          <body>{children}</body>
+        </html>
+      </AuthProvider>
+      <Toaster/>
     </ErrorBoundary>
   )
 }

@@ -8,10 +8,9 @@ import useMediaQuery from '@/hooks/use-media-query'
 
 export default function Login() {
   const isLargeScreen = useMediaQuery('(min-width: 1280px)')
-
   return (
     <div className="flex min-h-screen">
-      {/* Imagem à esquerda */}
+ 
       <div className="xl:flex xl:w-4/2 relative items-center justify-center hidden">
         <img
           className="w-full h-full object-cover"
@@ -21,7 +20,6 @@ export default function Login() {
         <div className="absolute inset-0 bg-gradient-to-l from-black/10 to-black opacity-80" />
       </div>
 
-      {/* Logo (visível sempre) */}
       <div className="xl:absolute xl:top-5 xl:left-5 flex-col justify-center top-10 left-30 absolute">
         <TabloidLogo
           color={isLargeScreen ? 'white' : 'black'}
@@ -30,12 +28,10 @@ export default function Login() {
         />
       </div>
 
-      {/* Formulário à direita */}
       <div className="flex w-full items-center justify-center p-6">
         <div className="w-full max-w-lg">
           <LoginForm />
 
-          {/* Badge no final (esconde em telas grandes) */}
           <div className="xl:flex w-full justify-end pt-[50px] pr-6 hidden">
             <TabloidBadge />
           </div>
