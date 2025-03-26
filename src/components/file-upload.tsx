@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast"
 import { env } from "@/env"
 import { parseCookies } from "nookies"
 import ErrorModal from "./error-modal"
+import { api } from "@/service/tabloid-api"
 
 export default function FileUpload() {
   const [file, setFile] = useState<File | null>(null)
@@ -31,17 +32,19 @@ export default function FileUpload() {
 
     try {
       const cookies = parseCookies()
-      const response = await fetch(`${env.NEXT_PUBLIC_TABLOID_API_URL}/products/upload`, {
-        method: "POST",
+
+      const response = await api.post("/products/upload", formData, {
         headers: {
           Authorization: `Bearer ${cookies.token}`,
         },
-        body: formData,
       })
 
-      const data = await response.json()
 
-      if (!response.ok) {
+      const data = await response.data
+      console.log(data)
+      console.log(formData)
+
+      if (response.status != 201) {
         setUploadError(true)
         setErrorDetails(data.details)
         throw new Error(data.message || "Erro ao enviar o arquivo")

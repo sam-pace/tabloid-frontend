@@ -7,6 +7,7 @@ import { jwtDecode } from "jwt-decode"
 import { setCookie, parseCookies, destroyCookie } from "nookies"
 import { env } from "@/env"
 import { useToast } from "@/hooks/use-toast"
+import { api } from "@/service/user-api"
 
 type AuthContextType = {
   isAuthenticated: boolean
@@ -61,15 +62,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await fetch(env.NEXT_PUBLIC_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      })
 
-      if (!response.ok) throw new Error("Usuário ou senha inválidos")
+      const response = await api.post("/", { email, password })
 
-      const { token, name } = await response.json()
+      if (response.status !== 200) throw new Error("Usuário ou senha inválidos")
+
+      const { token, name } = response.data
+
       const decoded = jwtDecode<{ exp: number; sub: string }>(token)
 
       setCookie(null, "token", token, {
