@@ -5,7 +5,7 @@ type ToastType = 'success' | 'error' | 'warning' | 'info'
 
 export const useToast = () => {
   const showToast = (type: ToastType, title: string, icon: React.ReactNode) => {
-    toast(<text>{title}</text>, {
+    toast(<span>{title}</span>, {
       duration: 3000,
       className: `${type}-toast`,
       position: 'top-right',
