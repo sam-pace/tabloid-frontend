@@ -74,7 +74,7 @@ export default function FileUpload() {
       }
 
       if (selectedFile.size > 10 * 1024 * 1024) {
-        error("O arquivo deve ter no máximo 10MB."
+        error("O arquivo deve ter no máximo 10MB.")
         return
       }
 
