@@ -1,10 +1,10 @@
-'use client'
+"use client"
 
-import { Button } from '@/components/ui/button'
+import { Button } from "@/components/ui/button"
 
 export default function Home() {
   function handleClick() {
-    throw new Error('Lançando um erro para testar error boundary')
+    throw new Error("Lançando um erro para testar error boundary")
   }
 
   return (

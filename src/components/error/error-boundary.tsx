@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import React, { ReactNode, useState, useEffect } from 'react'
-import { ErrorPage } from './error-page'
+import React, { ReactNode, useState, useEffect } from "react"
+import { ErrorPage } from "./error-page"
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -16,10 +16,10 @@ export function ErrorBoundary({ children }: ErrorBoundaryProps) {
       console.error(event.error)
     }
 
-    window.addEventListener('error', handleError)
+    window.addEventListener("error", handleError)
 
     return () => {
-      window.removeEventListener('error', handleError)
+      window.removeEventListener("error", handleError)
     }
   }, [])
 

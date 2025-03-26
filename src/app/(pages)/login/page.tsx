@@ -1,16 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
-'use client'
+"use client"
 
-import LoginForm from '@/components/forms/login-form'
-import TabloidBadge from '@/components/svg/tabloid-badge'
-import TabloidLogo from '@/components/svg/tabloid-logo'
-import useMediaQuery from '@/hooks/use-media-query'
+import LoginForm from "@/components/forms/login-form"
+import TabloidBadge from "@/app/(public)/svg/tabloid-badge"
+import TabloidLogo from "@/app/(public)/svg/tabloid-logo"
+import useMediaQuery from "@/hooks/use-media-query"
+import { useTheme } from "next-themes"
 
 export default function Login() {
-  const isLargeScreen = useMediaQuery('(min-width: 1280px)')
+
+  const isLargeScreen = useMediaQuery("(min-width: 1280px)")
   return (
     <div className="flex min-h-screen">
- 
+
       <div className="xl:flex xl:w-4/2 relative items-center justify-center hidden">
         <img
           className="w-full h-full object-cover"
@@ -22,14 +24,20 @@ export default function Login() {
 
       <div className="xl:absolute xl:top-5 xl:left-5 flex-col justify-center top-10 left-30 absolute">
         <TabloidLogo
-          color={isLargeScreen ? 'white' : 'black'}
-          w={isLargeScreen ? '200' : '120'}
-          h={isLargeScreen ? '130' : '90'}
+          color={isLargeScreen ? "white" : "black"}
+          w={isLargeScreen ? 200 : 0}
+          h={isLargeScreen ? 130 : 0}
         />
       </div>
+    <div>
 
-      <div className="flex w-full items-center justify-center p-6">
+    </div>
+      <div className="flex w-full flex-col items-center justify-center">
+
         <div className="w-full max-w-lg">
+        <div className="flex justify-center mb-6 xl:hidden">
+        <TabloidBadge />
+        </div>
           <LoginForm />
 
           <div className="xl:flex w-full justify-end pt-[50px] pr-6 hidden">

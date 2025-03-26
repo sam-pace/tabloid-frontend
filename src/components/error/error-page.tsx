@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import { AlertCircle } from 'lucide-react'
-import { Button } from '../ui/button'
-import { Card, CardDescription, CardTitle } from '../ui/card'
+import { AlertCircle } from "lucide-react"
+import { Button } from "../ui/button"
+import { Card, CardDescription, CardTitle } from "../ui/card"
 
 interface ErrorPageProps {
   onRetry: () => void;

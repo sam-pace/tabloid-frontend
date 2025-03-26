@@ -1,4 +1,4 @@
-import { FlatCompat } from '@eslint/eslintrc'
+import { FlatCompat } from "@eslint/eslintrc"
 
 const compat = new FlatCompat({
   baseDirectory: import.meta.dirname,
@@ -6,14 +6,15 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.config({
-    extends: ['next', 'prettier'],
+    extends: ["next", "prettier"],
     rules: {
-      semi: ['error', 'never'],
-      quotes: ['error', 'single'],
-      'prefer-arrow-callback': ['error'],
-      'prefer-template': ['error'],
+      semi: ["error", "never"],
+      quotes: ["error", "double"],
+      "prefer-arrow-callback": ["error"],
+      "prefer-template": ["error"],
+      "react/react-in-jsx-scope": "off",
     },
-    ignorePatterns: ['.next/'],
+    ignorePatterns: [".next/"],
   }),
 ]
 export default eslintConfig

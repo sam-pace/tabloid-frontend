@@ -1,11 +1,12 @@
-'use client'
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client"
 
-import React, { createContext, useContext, useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { jwtDecode } from 'jwt-decode'
-import { setCookie, parseCookies, destroyCookie } from 'nookies'
-import { env } from '@/env'
-import { useToast } from '@/hooks/use-toast'
+import React, { createContext, useContext, useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { jwtDecode } from "jwt-decode"
+import { setCookie, parseCookies, destroyCookie } from "nookies"
+import { env } from "@/env"
+import { useToast } from "@/hooks/use-toast"
 
 type AuthContextType = {
   isAuthenticated: boolean
@@ -22,7 +23,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export const useAuth = () => {
   const context = useContext(AuthContext)
   if (!context) {
-    throw new Error('useAuth deve ser usado dentro de um AuthProvider')
+    throw new Error("useAuth deve ser usado dentro de um AuthProvider")
   }
   return context
 }
@@ -61,33 +62,33 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const login = async (email: string, password: string) => {
     try {
       const response = await fetch(env.NEXT_PUBLIC_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       })
 
-      if (!response.ok) throw new Error('Usuário ou senha inválidos')
+      if (!response.ok) throw new Error("Usuário ou senha inválidos")
 
       const { token, name } = await response.json()
       const decoded = jwtDecode<{ exp: number; sub: string }>(token)
 
-      setCookie(null, 'token', token, {
+      setCookie(null, "token", token, {
         maxAge: decoded.exp - Math.floor(Date.now() / 1000),
-        path: '/',
+        path: "/",
         secure: true,
         httpOnly: false,
       })
 
-      setCookie(null, 'exp', decoded.exp.toString(), {
+      setCookie(null, "exp", decoded.exp.toString(), {
         maxAge: decoded.exp - Math.floor(Date.now() / 1000),
-        path: '/',
+        path: "/",
         secure: true,
         httpOnly: false,
       })
 
-      setCookie(null, 'name', name, {
-        path: '/',
-        secure: true,
+      setCookie(null, "name", name, {
+        path: "/",
+        secure: false,
         httpOnly: false,
       })
 
@@ -95,23 +96,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUserId(decoded.sub)
       setIsAuthenticated(true)
 
-      router.push('/home')
+      router.push("/home")
       return true
     } catch (err) {
-      error(err instanceof Error ? err.message : 'Erro desconhecido')
+      error(err instanceof Error ? err.message : "Erro desconhecido")
       return false
     }
   }
 
   const logout = () => {
-    destroyCookie(null, 'token', { path: '/' })
-    destroyCookie(null, 'exp', { path: '/' })
+    destroyCookie(null, "token", { path: "/" })
+    destroyCookie(null, "exp", { path: "/" })
 
     setAccessToken(null)
     setIsAuthenticated(false)
-    setUserName(name)
+    setUserName(null)
 
-    router.push('/login')
+    router.push("/login")
   }
 
   return (
