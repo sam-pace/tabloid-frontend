@@ -1,5 +1,10 @@
-3
-export default function TabloidLogo({ color, h, w }) {
+type TabloidLogoProps = {
+  color: string
+  h: number
+  w: number
+}
+
+export default function TabloidLogo({ color, h, w }: TabloidLogoProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
