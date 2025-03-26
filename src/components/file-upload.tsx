@@ -1,91 +1,123 @@
-'use client'
+"use client"
 
-import { useCallback, useState } from 'react'
-import { useDropzone } from 'react-dropzone'
-import { FileText, UploadCloud, X } from 'lucide-react'
-import { Button } from './ui/button'
+import { useCallback, useState } from "react"
+import { useDropzone, FileRejection, DropEvent } from "react-dropzone"
+import { FileText, UploadCloud, X, AlertCircle } from "lucide-react"
+import { Button } from "./ui/button"
+import { useToast } from "@/hooks/use-toast"
+import { env } from "@/env"
+import { parseCookies } from "nookies"
+import ErrorModal from "./error-modal"
 
 export default function FileUpload() {
   const [file, setFile] = useState<File | null>(null)
   const [progress, setProgress] = useState(0)
   const [uploading, setUploading] = useState(false)
   const [uploadSuccess, setUploadSuccess] = useState(false)
+  const [uploadError, setUploadError] = useState(false)
+  const [errorDetails, setErrorDetails] = useState<any>(null)
+  const [modalOpen, setModalOpen] = useState(false)
+  const { error } = useToast()
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleUpload = async (selectedFile: File) => {
     setUploading(true)
     setUploadSuccess(false)
+    setUploadError(false)
+    setErrorDetails(null)
 
     const formData = new FormData()
-    formData.append('file', selectedFile)
+    formData.append("file", selectedFile)
 
     try {
-      const response = await fetch('/api/upload', {
-        method: 'POST',
+      const cookies = parseCookies()
+      const response = await fetch(`${env.NEXT_PUBLIC_TABLOID_API_URL}/products/upload`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${cookies.token}`,
+        },
         body: formData,
       })
 
+      const data = await response.json()
+
       if (!response.ok) {
-        throw new Error('Erro ao enviar o arquivo')
+        setUploadError(true)
+        setErrorDetails(data.details)
+        throw new Error(data.message || "Erro ao enviar o arquivo")
       }
 
       setUploadSuccess(true)
-    } catch (error) {
-      console.error(error)
+    } catch (err) {
+      setUploadError(true)
+      error(err instanceof Error ? err.message : "Erro desconhecido")
     } finally {
       setUploading(false)
     }
   }
 
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    if (
-      acceptedFiles.length > 0 &&
-      acceptedFiles[0].type ===
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-    ) {
+  const onDrop = useCallback((acceptedFiles: File[], fileRejections: FileRejection[], event: DropEvent) => {
+    if (fileRejections.length > 0) {
+      error("Formato inválido. Apenas arquivos .xlsx são permitidos.")
+      return
+    }
+
+    if (acceptedFiles.length > 0) {
       const selectedFile = acceptedFiles[0]
+
+      if (
+        selectedFile.type !== "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+        !selectedFile.name.endsWith(".xlsx")
+      ) {
+        error("Formato inválido. Apenas arquivos .xlsx são permitidos.")
+        return
+      }
+
+      if (selectedFile.size > 10 * 1024 * 1024) {
+        error("O arquivo deve ter no máximo 10MB."
+        return
+      }
+
       setFile(selectedFile)
       setProgress(0)
       handleUpload(selectedFile)
     }
-  }, [])
-  console.log('file', file)
+  }, [error, handleUpload])
 
   const removeFile = () => {
     setFile(null)
     setProgress(0)
     setUploading(false)
     setUploadSuccess(false)
+    setUploadError(false)
+    setErrorDetails(null)
   }
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     accept: {
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': [
-        '.xlsx',
-      ],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
     },
     multiple: false,
   })
 
   return (
-    <div className="flex flex-col items-center gap-4 p-6">
+    <div className="gap-4 p-6">
       <div
         {...getRootProps()}
-        className="w-full max-w-lg p-6 border-2 border-dashed border-border outline-ring/50 rounded-lg text-center cursor-pointer bg-gray-100 hover:bg-gray-200"
+        className={`flex flex-col items-center justify-center lg:w-[600] lg:h-[400] p-6 border-1 border-dashed rounded-lg text-center cursor-pointer
+        ${uploadError ? "border-red-500 outline-red-500" : file ? "border-green-500" : "border-border outline-ring/50 hover:bg-green-100 dark:hover:bg-gray-950"}`}
       >
         <input {...getInputProps()} />
-        <UploadCloud className="mx-auto text-gray-500" size={40} />
-        <p className="mt-2 text-gray-700">
-          Selecione um arquivo ou arraste pra cá.
-        </p>
-        <p className="text-sm text-gray-500">Formato aceito: .xlsx</p>
-        <Button variant="outline"  className="mt-2 px-4 py-2 text-gray-700 rounded-md hover:bg-accent hover:text-white">
+        <UploadCloud className="mx-auto" size={40} />
+        <p className="mt-2">Selecione um arquivo ou arraste pra cá.</p>
+        <p className="text-sm">Formato aceito: <strong>.xlsx</strong></p>
+        <Button variant="outline" className="mt-2 px-4 py-2 text-gray-700 rounded-md hover:bg-accent hover:text-white">
           Selecionar
         </Button>
       </div>
-
       {file && (
-        <div className="w-full max-w-lg p-4 bg-green-100 border border-green-300 rounded-lg">
+        <div className={`lg:w-[600] p-4 pt-6 mt-4 border ${uploadError ? "bg-red-100 border-red-500 dark:bg-gray-950" : "bg-green-100 border-green-300 dark:bg-gray-950"} rounded-lg dark:bg-gray-950`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <FileText className="text-green-600" />
@@ -96,29 +128,44 @@ export default function FileUpload() {
                 </p>
               </div>
             </div>
-            <button
-              onClick={removeFile}
-              className="text-gray-500 hover:text-red-500"
-            >
+            <button onClick={removeFile} className="text-gray-500 hover:text-red-500">
               <X size={16} />
             </button>
           </div>
 
           <div className="w-full mt-2 bg-gray-300 rounded-full h-2">
             <div
-              className="bg-green-500 h-2 rounded-full transition-all"
-              style={{ width: uploading ? '50%' : '100%' }}
+              className={`h-2 rounded-full transition-all ${uploadError ? "bg-red-500" : "bg-green-500"}`}
+              style={{
+                width: uploading ? "50%" : uploadSuccess ? "100%" : uploadError ? "100%" : "0%",
+              }}
             />
           </div>
           <p className="text-xs text-gray-600 mt-1">
             {uploading
-              ? 'Enviando...'
+              ? "Enviando..."
               : uploadSuccess
-              ? 'Upload completo!'
-              : 'Erro no upload'}
+              ? "Upload completo!"
+              : uploadError
+              ? "Erro no upload"
+              : "Aguardando envio"}
           </p>
+
+          {uploadError && errorDetails && (
+            <Button
+              onClick={() => setModalOpen(true)}
+              className="mt-3 w-full bg-red-500 text-white hover:bg-red-600"
+            >
+              Ver erro detalhadamente
+            </Button>
+          )}
         </div>
       )}
+
+{modalOpen && errorDetails && (
+  <ErrorModal errors={errorDetails} onClose={() => setModalOpen(false)} open={modalOpen} />
+)}
+
     </div>
   )
 }
