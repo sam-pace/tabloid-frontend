@@ -1,41 +1,41 @@
-# name: Build and Deploy to Cloud Run
+name: Build and Deploy to Cloud Run
 
-# on:
-#   push:
-#     branches:
-#       - main
+on:
+  push:
+    branches:
+      - develop
 
-# jobs:
-#   deploy:
-#     runs-on: ubuntu-latest
-#     permissions:
-#       contents: "read"
-#       id-token: "write"
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v3
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: "read"
+      id-token: "write"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-#       - name: Authenticate to Google Cloud
-#         uses: google-github-actions/auth@v2
-#         with:
-#           project_id: ${{ secrets.GCP_PROJECT_ID }}
-#           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-#           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
-#       - name: Configure Docker for Artifact Registry
-#         run: |
-#           gcloud auth configure-docker us-central1-docker.pkg.dev
+      - name: Configure Docker for Artifact Registry
+        run: |
+          gcloud auth configure-docker us-central1-docker.pkg.dev
 
-#       - name: Build and push Docker image
-#         run: |
-#           IMAGE_URI="us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/YOUR_PROJECT_NAME/YOUR_PROJECT_NAME:latest"
-#           docker build -t "$IMAGE_URI" .
-#           docker push "$IMAGE_URI"
+      - name: Build and push Docker image
+        run: |
+          IMAGE_URI="us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/tabloid-automation-web/tabloid-automation-web:latest"
+          docker build -t "$IMAGE_URI" .
+          docker push "$IMAGE_URI"
 
-#       - name: Deploy to Cloud Run
-#         uses: google-github-actions/deploy-cloudrun@v2
-#         with:
-#           service: marchup-time-front
-#           image: "us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/YOUR_PROJECT_NAME/YOUR_PROJECT_NAME:latest"
-#           region: us-central1
-#           flags: "--port 3000 --allow-unauthenticated"
+      - name: Deploy to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: tabloid-automation
+          image: "us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/tabloid-automation-web/tabloid-automation-web:latest"
+          region: us-central1
+          flags: "--port 3000 --allow-unauthenticated"
