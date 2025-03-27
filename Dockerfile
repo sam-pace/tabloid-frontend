@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 ENV HUSKY=0
 
-RUN npm ci --only=production
+RUN npm ci --only=production --omit=dev
 
 COPY . .
 RUN npm run build
