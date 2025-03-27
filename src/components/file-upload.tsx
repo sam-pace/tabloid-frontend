@@ -2,10 +2,9 @@
 
 import { useCallback, useState } from "react"
 import { useDropzone, FileRejection, DropEvent } from "react-dropzone"
-import { FileText, UploadCloud, X, AlertCircle } from "lucide-react"
+import { FileText, UploadCloud, X } from "lucide-react"
 import { Button } from "./ui/button"
 import { useToast } from "@/hooks/use-toast"
-import { env } from "@/env"
 import { parseCookies } from "nookies"
 import ErrorModal from "./error-modal"
 import { api } from "@/service/tabloid-api"
