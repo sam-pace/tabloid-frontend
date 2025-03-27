@@ -5,7 +5,6 @@ export function middleware(request: NextRequest) {
   const exp = request.cookies.get("exp")?.value
 
   if (!token || !exp) {
-    console.log(token, exp)
     return NextResponse.redirect(new URL("/login", request.url))
   }
 

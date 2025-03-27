@@ -41,8 +41,6 @@ export default function FileUpload() {
 
 
       const data = await response.data
-      console.log(data)
-      console.log(formData)
 
       if (response.status != 201) {
         setUploadError(true)

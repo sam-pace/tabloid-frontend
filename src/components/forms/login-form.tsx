@@ -46,7 +46,6 @@ const loginSchema = z.object({
 
   const onSubmit = async (data: LoginFormInputs) => {
     const success = await login(data.email, data.password)
-    console.log("Login status", success)
     if (!success) {
       console.error("Falha no login")
       return
