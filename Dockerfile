@@ -3,7 +3,7 @@ FROM node:20.18.0-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-ENV HUSKY=0
+COPY tsconfig.json ./tsconfig.json
 
 RUN npm ci --only=production --omit=dev
 
