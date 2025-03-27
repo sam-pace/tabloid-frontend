@@ -3,6 +3,8 @@ FROM node:20.18.0-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+ENV HUSKY=0
+
 RUN npm ci --only=production
 
 COPY . .
