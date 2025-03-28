@@ -16,6 +16,8 @@ COPY --from=base /app/.next ./.next
 COPY --from=base /app/src ./src
 COPY --from=base /app .
 
+RUN npm run build
+
 EXPOSE 3000
 
 CMD ["npm", "start"]
