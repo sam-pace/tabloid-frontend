@@ -5,7 +5,6 @@ import LoginForm from "@/components/forms/login-form"
 import TabloidBadge from "@/app/(public)/svg/tabloid-badge"
 import TabloidLogo from "@/app/(public)/svg/tabloid-logo"
 import useMediaQuery from "@/hooks/use-media-query"
-import { useTheme } from "next-themes"
 
 export default function Login() {
 

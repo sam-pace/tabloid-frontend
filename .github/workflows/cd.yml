@@ -39,7 +39,7 @@ jobs:
       - name: Deploy to Cloud Run
         uses: google-github-actions/deploy-cloudrun@v2
         with:
-          service: tabloid-automation
+          service: tabloid-automation-web
           image: "us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/tabloid-automation-web/tabloid-automation-web:latest"
           region: us-central1
           flags: "--port 3000 --allow-unauthenticated"

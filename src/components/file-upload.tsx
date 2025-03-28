@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast"
 import { parseCookies } from "nookies"
 import ErrorModal from "./error-modal"
 import { api } from "@/service/tabloid-api"
+import { env } from "@/env"
 
 export default function FileUpload() {
   const [file, setFile] = useState<File | null>(null)
@@ -31,30 +32,31 @@ export default function FileUpload() {
 
     try {
       const cookies = parseCookies()
-
-      const response = await api.post("/products/upload", formData, {
+      const response = await fetch(`${env.NEXT_PUBLIC_TABLOID_API_URL}/products/upload`, {
+        method: "POST",
         headers: {
           Authorization: `Bearer ${cookies.token}`,
         },
+        body: formData,
       })
 
+      const data = await response.json()
 
-      const data = await response.data
-
-      if (response.status != 201) {
+      if (!response.ok) {
         setUploadError(true)
         setErrorDetails(data.details)
-        throw new Error(data.message || "Erro ao enviar o arquivo")
+        error("Erro ao enviar o arquivo")
       }
 
       setUploadSuccess(true)
     } catch (err) {
       setUploadError(true)
-      error(err instanceof Error ? err.message : "Erro desconhecido")
+      error(err instanceof Error ? err.message : "Erro interno")
     } finally {
       setUploading(false)
     }
   }
+
 
   const onDrop = useCallback((acceptedFiles: File[], fileRejections: FileRejection[], event: DropEvent) => {
     if (fileRejections.length > 0) {
@@ -73,8 +75,8 @@ export default function FileUpload() {
         return
       }
 
-      if (selectedFile.size > 10 * 1024 * 1024) {
-        error("O arquivo deve ter no máximo 10MB.")
+      if (selectedFile.size > 1 * 1024 * 1024) {
+        error("O arquivo deve ter no máximo 1MB.")
         return
       }
 

@@ -20,7 +20,7 @@ const Header = () => {
 
   const handleLogout = () => {
     logout()
-    router.push("/login")
+    router.push("/")
   }
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const Header = () => {
       <div className="flex items-center gap-4 sm:hidden">
         <TabloidBadge />
        </div>
-      <div className="sm:hidden">
+      <div className="sm:hidden" onClick={() => { isMenuOpen ? setIsMenuOpen(false) : setIsMenuOpen(true) }}>
       <Hamburger toggled={isMenuOpen} toggle={setIsMenuOpen}/>
       </div>
 

@@ -1,29 +1,21 @@
-FROM node:20.18.0-alpine AS builder
-
+FROM node:20.18.0-alpine AS base
 WORKDIR /app
 
-ARG NEXT_PUBLIC_API_URL
-ARG NEXT_PUBLIC_TABLOID_API_URL
+COPY package.json package-lock.json ./
 
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_TABLOID_API_URL=$NEXT_PUBLIC_TABLOID_API_URL
+RUN npm install
 
-COPY package.json package-lock.json tsconfig.json next.config.ts ./
+COPY . .
 
-RUN npm ci --only=production --omit=dev
-
-COPY src /app/src
-
-RUN npm run build
-
-FROM node:20.18.0-alpine
-
+FROM node:20.18.0-alpine as release
 WORKDIR /app
 
-COPY --from=builder /app/package.json /app/package-lock.json ./
-COPY --from=builder /app/node_modules /app/node_modules
-COPY --from=builder /app/.next /app/.next
-COPY --from=builder /app/src /app/src
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/package.json ./package.json
+COPY --from=base /app/.next ./.next
+COPY --from=base /app/src ./src
+COPY --from=base /app .
 
 EXPOSE 3000
-CMD ["npx", "next", "start"]
+
+CMD ["npm", "start"]

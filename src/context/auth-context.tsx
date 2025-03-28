@@ -7,7 +7,6 @@ import { jwtDecode } from "jwt-decode"
 import { setCookie, parseCookies, destroyCookie } from "nookies"
 import { env } from "@/env"
 import { useToast } from "@/hooks/use-toast"
-import { api } from "@/service/user-api"
 
 type AuthContextType = {
   isAuthenticated: boolean
@@ -62,13 +61,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password: string) => {
     try {
+      const response = await fetch(env.NEXT_PUBLIC_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      })
 
-      const response = await api.post("/", { email, password })
+      if (!response.ok) throw new Error("Usuário ou senha inválidos")
 
-      if (response.status !== 200) throw new Error("Usuário ou senha inválidos")
-
-      const { token, name } = response.data
-
+      const { token, name } = await response.json()
       const decoded = jwtDecode<{ exp: number; sub: string }>(token)
 
       setCookie(null, "token", token, {
@@ -95,10 +96,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUserId(decoded.sub)
       setIsAuthenticated(true)
 
-      router.push("/home")
+      router.push("/")
       return true
     } catch (err) {
-      error(err instanceof Error ? err.message : "Erro desconhecido")
+      error(err instanceof Error ? err.message : "Erro interno")
       return false
     }
   }

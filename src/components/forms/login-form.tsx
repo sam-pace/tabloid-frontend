@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useAuth } from "@/context/auth-context"
 import { useEffect } from "react"
+import { useToast } from "@/hooks/use-toast"
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Email inválido" }),
@@ -37,20 +38,18 @@ const loginSchema = z.object({
 
   const { login, isAuthenticated } = useAuth()
   const router = useRouter()
+  const { error, success } = useToast()
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace("/home")
+      router.replace("/")
     }
   }, [isAuthenticated, router])
 
   const onSubmit = async (data: LoginFormInputs) => {
     const success = await login(data.email, data.password)
-    if (!success) {
-      console.error("Falha no login")
-      return
-    }
-    router.push("/home")
+    if (!success) return
+    router.push("/")
   }
 
   return (
