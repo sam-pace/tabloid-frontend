@@ -7,7 +7,6 @@ import { Button } from "./ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { parseCookies } from "nookies"
 import ErrorModal from "./error-modal"
-import { api } from "@/service/tabloid-api"
 import { env } from "@/env"
 
 export default function FileUpload() {
@@ -42,10 +41,16 @@ export default function FileUpload() {
 
       const data = await response.json()
 
-      if (!response.ok) {
+      if (response.status === 400) {
         setUploadError(true)
         setErrorDetails(data.details)
         error("Erro ao enviar o arquivo")
+      }
+
+      if (response.status === 500) {
+        setUploadError(true)
+        setErrorDetails(null)
+        error("Falha ao enviar arquivo. Erro interno")
       }
 
       setUploadSuccess(true)
