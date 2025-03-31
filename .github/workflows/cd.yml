@@ -34,7 +34,7 @@ jobs:
         run: |
           IMAGE_URI="us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/tabloid-automation-web/tabloid-automation-web:latest"
           docker build \
-            --build-arg NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }} \
+            --build-arg NEXT_PUBLIC_USERS_API_URL=${{ secrets.NEXT_PUBLIC_USERS_API_URL }} \
             --build-arg NEXT_PUBLIC_TABLOID_API_URL=${{ secrets.NEXT_PUBLIC_TABLOID_API_URL }} \
             -t "$IMAGE_URI" .
           docker push "$IMAGE_URI"
