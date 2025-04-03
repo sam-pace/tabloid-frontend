@@ -36,4 +36,3 @@ jobs:
 
       - name: Deploy
         run: sh ./scripts/deploy.sh stg
-
