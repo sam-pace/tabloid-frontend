@@ -1,0 +1,15 @@
+resource "random_id" "image" {
+  keepers = {
+    tag = timestamp()
+  }
+
+  byte_length = 8
+}
+
+locals {
+  tag = random_id.image.hex
+  image_name = "tabloid-web"
+  base_artifact_url = "us-central1-docker.pkg.dev/marche-engenharia"
+  environment = terraform.workspace
+  name = "tabloid-web-${terraform.workspace}"
+}
