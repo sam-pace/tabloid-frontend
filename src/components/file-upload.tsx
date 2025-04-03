@@ -17,7 +17,8 @@ export default function FileUpload() {
   const [uploadError, setUploadError] = useState(false)
   const [errorDetails, setErrorDetails] = useState<any>(null)
   const [modalOpen, setModalOpen] = useState(false)
-  const { error } = useToast()
+  const [uploadMessage, setUploadMessage] = useState("Aguardando envio")
+  const { error, success } = useToast()
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleUpload = async (selectedFile: File) => {
@@ -25,13 +26,14 @@ export default function FileUpload() {
     setUploadSuccess(false)
     setUploadError(false)
     setErrorDetails(null)
+    setUploadMessage("Aguardando envio")
 
     const formData = new FormData()
     formData.append("file", selectedFile)
 
     try {
       const cookies = parseCookies()
-      const response = await fetch(`${env.NEXT_PUBLIC_TABLOID_API_URL}/products/upload`, {
+      const response = await fetch("https://tabloid-automation-api-809550202314.us-central1.run.app/products/upload", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${cookies.token}`,
@@ -43,19 +45,27 @@ export default function FileUpload() {
 
       if (response.status === 400) {
         setUploadError(true)
+        setUploadMessage("Erro no upload")
         setErrorDetails(data.details)
+        console.log("caiu no if 400")
         error("Erro ao enviar o arquivo")
+        return
       }
 
       if (response.status === 500) {
         setUploadError(true)
         setErrorDetails(null)
+        setUploadMessage("Erro desconhecido")
         error("Falha ao enviar arquivo. Erro interno")
+        return
       }
 
       setUploadSuccess(true)
+      setUploadMessage("Upload completo!")
+      success("Código de acesso o para seu email")
     } catch (err) {
       setUploadError(true)
+      setUploadMessage("Erro no upload")
       error(err instanceof Error ? err.message : "Erro interno")
     } finally {
       setUploading(false)
@@ -98,6 +108,7 @@ export default function FileUpload() {
     setUploadSuccess(false)
     setUploadError(false)
     setErrorDetails(null)
+    setUploadMessage("Aguardando envio")
   }
 
   const { getRootProps, getInputProps } = useDropzone({
@@ -149,13 +160,7 @@ export default function FileUpload() {
             />
           </div>
           <p className="text-xs text-gray-600 mt-1">
-            {uploading
-              ? "Enviando..."
-              : uploadSuccess
-              ? "Upload completo!"
-              : uploadError
-              ? "Erro no upload"
-              : "Aguardando envio"}
+            {uploadMessage}
           </p>
 
           {uploadError && errorDetails && (

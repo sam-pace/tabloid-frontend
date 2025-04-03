@@ -13,10 +13,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-    NEXT_PUBLIC_TABLOID_API_URL: process.env.NEXT_PUBLIC_TABLOID_API_URL,
-  },
   webpack(config) {
     config.resolve.alias["@"] = path.resolve(__dirname, "src")
     return config

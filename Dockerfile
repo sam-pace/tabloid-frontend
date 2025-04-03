@@ -3,6 +3,10 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 
+ARG NODE_ENV
+
+ENV NODE_ENV=$NODE_ENV
+
 RUN npm install
 
 COPY . ./

@@ -36,6 +36,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [userName, setUserName] = useState<string | null>(null)
   const router = useRouter()
   const { error } = useToast()
+  const API_URL = env.NODE_ENV === "development" ? "https://staging.api.marche.com.br/users-v2/ssm-params" : "https://api.marche.com.br/users-v2/ssm-params"
 
   useEffect(() => {
     const checkSession = () => {
@@ -61,7 +62,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await fetch(env.NEXT_PUBLIC_API_URL, {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
