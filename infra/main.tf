@@ -49,7 +49,8 @@ resource "null_resource" "build_and_push" {
 
   provisioner "local-exec" {
     command = <<EOT
-      gcloud auth configure-docker us-central1-docker.pkg.dev
+      cd ../
+      gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
       docker build -t ${local.name}:${local.tag} .
       docker tag ${local.name}:${local.tag} ${local.base_artifact_url}/${google_artifact_registry_repository.tabloid_web.name}/${local.name}:${local.tag}
       docker push ${local.base_artifact_url}/${google_artifact_registry_repository.tabloid_web.name}/${local.name}:${local.tag}
