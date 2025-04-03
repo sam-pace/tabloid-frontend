@@ -5,6 +5,8 @@ if [ "$1" != "stg" ] && [ "$1" != "prod" ]; then
   exit 1
 fi
 
+cd infra || exit 1
+
 terraform init
 
 terraform workspace select $1
