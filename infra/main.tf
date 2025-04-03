@@ -1,7 +1,7 @@
 terraform {
     backend "gcs" {
       bucket = "marche-terraform"
-      prefix = "tabloid-web"
+      prefix = "tabloid-automation-web"
     }
 
   required_providers {
@@ -21,7 +21,7 @@ provider google {
 resource "google_artifact_registry_repository" "tabloid_web" {
   location      = "us-central1"
   repository_id = local.name
-  description   = "repository to tabloid-web"
+  description   = "repository to tabloid-automation-web"
   format        = "DOCKER"
 
   cleanup_policies {

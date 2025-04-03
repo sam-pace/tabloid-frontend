@@ -8,7 +8,7 @@ resource "random_id" "image" {
 
 locals {
   tag = random_id.image.hex
-  image_name = "tabloid-web"
+  image_name = "tabloid-automation-web"
   base_artifact_url = "us-central1-docker.pkg.dev/marche-engenharia"
   environment = terraform.workspace
   name = "tabloid-web-${terraform.workspace}"
