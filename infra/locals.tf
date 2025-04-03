@@ -11,5 +11,5 @@ locals {
   image_name = "tabloid-automation-web"
   base_artifact_url = "us-central1-docker.pkg.dev/marche-engenharia"
   environment = terraform.workspace
-  name = "tabloid-web-${terraform.workspace}"
+  name = "tabloid-automation-web-${terraform.workspace}"
 }
