@@ -13,7 +13,7 @@ export default function Index() {
       <div className="min-h-7xl">
       <Header />
       <div>
-      <h1 className="lg:pl-20 pl-6 text-2xl font-bold mb-6 pt-6">Bem-vindo, {userName?.split(" ", 1) } 🙂</h1>
+      <h1 className="lg:pl-20 pl-6 text-2xl font-bold mb-6 pt-6">Olá, {userName?.split(" ", 1) } 🙂</h1>
           <section className="lg:pl-20 w-100 max-w-2xl px-6 absolute">
             <Disclaimer />
           </section>
