@@ -1,38 +1,43 @@
-name: Build and Deploy to Cloud Run
+# name: Build and Deploy to Cloud Run
 
-on:
-  push:
-    branches:
-      - develop
+# on:
+#   push:
+#     branches:
+#       - master
+#       - develop
+#       - feat/gcp-migration
 
-permissions:
-  id-token: write
-  contents: read
+# permissions:
+#   id-token: write
+#   contents: read
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: "read"
-      id-token: "write"
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: "read"
+#       id-token: "write"
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v3
 
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          project_id: ${{ secrets.GCP_PROJECT_ID }}
-          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+#       - name: Authenticate to Google Cloud
+#         uses: google-github-actions/auth@v2
+#         with:
+#           project_id: ${{ secrets.GCP_PROJECT_ID }}
+#           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+#           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: '1.9.5'
+#       - name: Set up Terraform
+#         uses: hashicorp/setup-terraform@v3
+#         with:
+#           terraform_version: '1.9.5'
 
-      - name: Use gcloud CLI
-        run: gcloud info
+#       - name: Set environment based on branch
+#         run: echo "WORKSPACE=${{ github.ref == 'refs/heads/master' && 'prod' || 'stg' }}" >> $GITHUB_ENV
 
-      - name: Deploy
-        run: sh ./scripts/deploy.sh stg
+#       - name: Use gcloud CLI
+#         run: gcloud info
+
+#       - name: Deploy
+#         run: sh ./scripts/deploy.sh $WORKSPACE
