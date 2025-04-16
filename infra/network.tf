@@ -23,7 +23,7 @@ resource "google_compute_backend_service" "tabloid_web" {
 
 resource "google_compute_url_map" "url_map" {
   name            = "${local.name}-url-map"
-  default_service = google_compute_backend_service.backend.self_link
+  default_service = google_compute_backend_service.tabloid_web.self_link
 }
 
 resource "google_compute_target_https_proxy" "https_proxy" {
