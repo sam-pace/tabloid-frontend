@@ -12,6 +12,6 @@ locals {
   base_artifact_url = "us-central1-docker.pkg.dev/marche-engenharia"
   environment = terraform.workspace
   name = "tabloid-automation-web-${terraform.workspace}"
-  static_ip_address = terraform.workspace == "prod" ? var.static_ip_address_prod : var.static_ip_address_stg
+  static_ip_address = "34.111.46.221"
   ssl_cert_name = "tabloid-automation-web-${terraform.workspace}"
 }
