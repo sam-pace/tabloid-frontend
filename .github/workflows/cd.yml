@@ -25,8 +25,8 @@ jobs:
         uses: google-github-actions/auth@v2
         with:
           project_id: ${{ secrets.GCP_PROJECT_ID }}
-          workload_identity_provider: tabloid@809550202314.iam.gserviceaccount.com
-          service_account: projects/809550202314/locations/global/workloadIdentityPools/infra-engenharia/providers/1744051031
+          workload_identity_provider: projects/809550202314/locations/global/workloadIdentityPools/infra-engenharia/providers/1744051031
+          service_account: tabloid@809550202314.iam.gserviceaccount.com
 
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3
