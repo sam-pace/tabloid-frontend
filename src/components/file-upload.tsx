@@ -28,12 +28,13 @@ export default function FileUpload() {
     setErrorDetails(null)
     setUploadMessage("Aguardando envio")
 
+    const API_URL = env.NODE_ENV === "development" ? "https://tabloid-automation-api-809550202314.us-central1.run.app/products/upload" : "https://tabloid-api-prod.marche.com.br/products/upload"
     const formData = new FormData()
     formData.append("file", selectedFile)
 
     try {
       const cookies = parseCookies()
-      const response = await fetch("https://tabloid-automation-api-809550202314.us-central1.run.app/products/upload", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${cookies.token}`,

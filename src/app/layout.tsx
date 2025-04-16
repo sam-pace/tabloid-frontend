@@ -20,6 +20,7 @@ export default function RootLayout({
     <ErrorBoundary>
       <AuthProvider>
         <html lang="en" suppressHydrationWarning>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
           <body>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             {children}
