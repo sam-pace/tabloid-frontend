@@ -14,4 +14,5 @@ locals {
   name = "tabloid-automation-web-${terraform.workspace}"
   static_ip_address = "34.111.46.221"
   ssl_cert_name = "tabloid-automation-web-${terraform.workspace}"
+  domain_name = "tabloid.marche.com.br"
 }

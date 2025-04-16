@@ -61,7 +61,7 @@ resource "null_resource" "build_and_push" {
 resource "google_cloud_run_v2_service" "tabloid_web" {
   name     = local.name
   location = "us-central1"
-
+  ingress             = terraform.workspace == "prod" ? "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER" : "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
   template {
