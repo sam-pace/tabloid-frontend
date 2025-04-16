@@ -15,7 +15,7 @@ terraform {
 provider google {
   region  = "us-central1"
   project = "marche-engenharia"
-  impersonate_service_account = "infra-engenharia@marche-engenharia.iam.gserviceaccount.com"
+  impersonate_service_account = "tabloid@809550202314.iam.gserviceaccount.com"
 }
 
 resource "google_artifact_registry_repository" "tabloid_web" {
