@@ -26,11 +26,11 @@ resource "google_compute_url_map" "url_map" {
   default_service = google_compute_backend_service.tabloid_web.self_link
 }
 
-resource "google_compute_target_https_proxy" "https_proxy" {
-  name             = "${local.name}-https-proxy"
-  url_map          = google_compute_url_map.url_map.self_link
-  ssl_certificates = [local.ssl_cert_name]
-}
+# resource "google_compute_target_https_proxy" "https_proxy" {
+#   name             = "${local.name}-https-proxy"
+#   url_map          = google_compute_url_map.url_map.self_link
+#   ssl_certificates = [local.ssl_cert_name]
+# }
 
 resource "google_compute_global_forwarding_rule" "https_forwarding_rule" {
   name                  = "${local.name}-https-rule"
