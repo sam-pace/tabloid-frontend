@@ -20,3 +20,22 @@ resource "google_compute_backend_service" "tabloid_web" {
     group = google_compute_region_network_endpoint_group.tabloid_web.id
   }
 }
+
+resource "google_compute_url_map" "url_map" {
+  name            = "${local.name}-url-map"
+  default_service = google_compute_backend_service.backend.self_link
+}
+
+resource "google_compute_target_https_proxy" "https_proxy" {
+  name             = "${local.name}-https-proxy"
+  url_map          = google_compute_url_map.url_map.self_link
+  ssl_certificates = [local.ssl_cert_name]
+}
+
+resource "google_compute_global_forwarding_rule" "https_forwarding_rule" {
+  name                  = "${local.name}-https-rule"
+  ip_address            = local.static_ip_address
+  port_range            = "443"
+  target                = google_compute_target_https_proxy.https_proxy.self_link
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+}
