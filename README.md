@@ -1,76 +1,60 @@
-<h1 align="center">Tabloid</h1> <p align="center">Interface de upload de arquivos Excel para processamento e envio de códigos de acesso por e-mail 📧</p>
+<h1 align="center">Tabloid</h1> <p align="center">Excel file upload interface for processing and sending access codes via email 📧</p>
 
-## Descrição 💡 <a name="descricao"></a>
-Este é o frontend da aplicação tabloid-api, responsável por permitir que usuários enviem arquivos .xlsx contendo dados a serem processados. Após o envio, o backend processa os dados e dispara um e-mail com um código de acesso para os destinatários especificados no arquivo.
-Esse código deverá ser utilizado no plugin do figma.
+## Description 💡 <a name="description"></a>
+This is the frontend of the tabloid-api application, responsible for allowing users to upload .xlsx files containing data to be processed. After the upload, the backend processes the data and sends an email with an access code to the recipients specified in the file.  
+This code should be used in the Figma plugin.
 
-🔗 [Mais detalhes aqui](https://www.figma.com/design/nOXgnoZivlWGOkdqbB93yM/figma-test-api?node-id=0-1&p=f&t=0F1xOYHqpX6q6Lci-0)
+🔗 [More details here](https://www.figma.com/design/nOXgnoZivlWGOkdqbB93yM/figma-test-api?node-id=0-1&p=f&t=0F1xOYHqpX6q6Lci-0)
 
-Instalação 🛠️ <a name="instalacao"></a>
+## Installation 🛠️ <a name="installation"></a>
 
 ````bash
 npm install
-# ou
+# or
 yarn
 ````
 
 ## Scripts 🚀 <a name="scripts"></a>
-npm run dev – Inicia o servidor de desenvolvimento.
+- `npm run dev` – Starts the development server.
+- `npm run build` – Compiles the project for production.
+- `npm run start` – Starts the application in production mode.
+- `npm run lint` – Runs the linter to check for code issues.
 
-npm run build – Compila o projeto para produção.
+## Features 🧩 <a name="features"></a>
+- Upload of .xlsx files with format validation.
+- Integration with the backend for file submission and processing.
+- Example spreadsheet available for download.
+- Detailed error visualization for the spreadsheet.
+- Automatic sending of access codes to the email group `marketing@marche.com.br`.
+- Clean and responsive interface.
 
-npm run start – Inicia a aplicação em modo de produção.
+## Technologies 🧪 <a name="technologies"></a>
+- Next.js
+- React
+- Tailwind CSS
+- Fetch – for HTTP requests
+- Zod – for file pre-validation
+- Husky – to validate commits and fix errors before deployment
 
-npm run lint – Executa o linter para verificar problemas de código.
+## How to Use 📂 <a name="how-to-use"></a>
+1. Access http://localhost:3000
+2. Upload a valid .xlsx file.
+3. Follow the on-screen feedback about the submission status.
+4. The email group will receive the access code.
 
-## Funcionalidades 🧩 <a name="funcionalidades"></a>
-Upload de arquivos .xlsx com validação de formato.
+## Deployment 🔄 <a name="deployment"></a>
+Deployment is done automatically via GitHub Actions to Google Cloud Platform (GCP) after a valid commit. The workflow operates as follows:
 
-Integração com o backend para envio e processamento do arquivo.
-
-Planilha de exemplo para download.
-
-Visualização detalhada de erros da panilha.
-
-Disparo automático de códigos de acesso para o grupo de email marketing@marche.com.br.
-
-Interface limpa e responsiva.
-
-## Tecnologias 🧪 <a name="tecnologias"></a>
-Next.js
-
-React
-
-Tailwind CSS
-
-Fetch – para requisições HTTP
-
-Zod – para pré-validação do arquivo
-
-Husky - para validar o commit e corrigir erros antes do deploy
-
-Como Usar 📂 <a name="como-usar"></a>
-Acesse http://localhost:3000
-
-Faça upload de um arquivo .xlsx válido
-
-Acompanhe o feedback na tela sobre o status do envio
-
-O grupo de e-mail receberá o código de acesso.
-
-## Deploy 🔄 <a name="deploy"></a>
-O deploy é feito automaticamente via GitHub Actions para o Google Cloud Platform (GCP), após a realização de um commit válido. O fluxo funciona da seguinte forma:
-
-1. Adicione os arquivos alterados:
+1. Add the modified files:
 ````bash
 git add .
 ````
 
-2. Realize o commit no terminal:
+2. Commit the changes in the terminal:
 ````bash
 git commit -m "feat: added awesome feature"
 ````
 
-O Husky será executado nesse momento, rodando validações e formatadores automáticos. Se houverem erros corrigíveis, eles serão ajustados automaticamente.
+Husky will run at this point, executing validations and automatic formatters. If there are fixable errors, they will be adjusted automatically.
 
-3. Após o commit, a GitHub Action será acionada e o deploy será realizado na GCP.
+3. After the commit, the GitHub Action will be triggered, and the deployment will be performed on GCP.
