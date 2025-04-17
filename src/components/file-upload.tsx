@@ -28,7 +28,7 @@ export default function FileUpload() {
     setErrorDetails(null)
     setUploadMessage("Aguardando envio")
 
-    const API_URL = env.NODE_ENV === "development" ? "https://tabloid-automation-api-809550202314.us-central1.run.app/products/upload" : "https://tabloid-api-prod.marche.com.br/products/upload"
+    const API_URL = env.NODE_ENV === "development" ? "https://tabloid-automation-api-stg-dz7z7uwp6q-uc.a.run.app/products/upload" : "https://tabloid-api-prod.marche.com.br/products/upload"
     const formData = new FormData()
     formData.append("file", selectedFile)
 
@@ -48,12 +48,11 @@ export default function FileUpload() {
         setUploadError(true)
         setUploadMessage("Erro no upload")
         setErrorDetails(data.details)
-        console.log("caiu no if 400")
         error("Erro ao enviar o arquivo")
         return
       }
 
-      if (response.status === 500) {
+      if (response.status != 201) {
         setUploadError(true)
         setErrorDetails(null)
         setUploadMessage("Erro desconhecido")
@@ -63,7 +62,7 @@ export default function FileUpload() {
 
       setUploadSuccess(true)
       setUploadMessage("Upload completo!")
-      success("Código de acesso o para seu email")
+      success("Código de acesso enviado com sucesso!")
     } catch (err) {
       setUploadError(true)
       setUploadMessage("Erro no upload")
