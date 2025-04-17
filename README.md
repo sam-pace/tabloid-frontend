@@ -1,34 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<h1 align="center">Tabloid</h1> <p align="center">Interface de upload de arquivos Excel para processamento e envio de códigos de acesso por e-mail 📧</p>
 
-## Getting Started
+## Descrição 💡 <a name="descricao"></a>
+Este é o frontend da aplicação tabloid-api, responsável por permitir que usuários enviem arquivos .xlsx contendo dados a serem processados. Após o envio, o backend processa os dados e dispara um e-mail com um código de acesso para os destinatários especificados no arquivo.
+Esse código deverá ser utilizado no plugin do figma.
 
-First, run the development server:
+🔗 [Mais detalhes aqui](https://www.figma.com/design/nOXgnoZivlWGOkdqbB93yM/figma-test-api?node-id=0-1&p=f&t=0F1xOYHqpX6q6Lci-0)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Instalação 🛠️ <a name="instalacao"></a>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+````bash
+npm install
+# ou
+yarn
+````
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts 🚀 <a name="scripts"></a>
+npm run dev – Inicia o servidor de desenvolvimento.
 
-## Learn More
+npm run build – Compila o projeto para produção.
 
-To learn more about Next.js, take a look at the following resources:
+npm run start – Inicia a aplicação em modo de produção.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm run lint – Executa o linter para verificar problemas de código.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Funcionalidades 🧩 <a name="funcionalidades"></a>
+Upload de arquivos .xlsx com validação de formato.
 
-## Deploy on Vercel
+Integração com o backend para envio e processamento do arquivo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Planilha de exemplo para download.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Visualização detalhada de erros da panilha.
+
+Disparo automático de códigos de acesso para o grupo de email marketing@marche.com.br.
+
+Interface limpa e responsiva.
+
+## Tecnologias 🧪 <a name="tecnologias"></a>
+Next.js
+
+React
+
+Tailwind CSS
+
+Fetch – para requisições HTTP
+
+Zod – para pré-validação do arquivo
+
+Husky - para validar o commit e corrigir erros antes do deploy
+
+Como Usar 📂 <a name="como-usar"></a>
+Acesse http://localhost:3000
+
+Faça upload de um arquivo .xlsx válido
+
+Acompanhe o feedback na tela sobre o status do envio
+
+O grupo de e-mail receberá o código de acesso.
+
+## Deploy 🔄 <a name="deploy"></a>
+O deploy é feito automaticamente via GitHub Actions para o Google Cloud Platform (GCP), após a realização de um commit válido. O fluxo funciona da seguinte forma:
+
+1. Adicione os arquivos alterados:
+````bash
+git add .
+````
+
+2. Realize o commit no terminal:
+````bash
+git commit -m "feat: added awesome feature"
+````
+
+O Husky será executado nesse momento, rodando validações e formatadores automáticos. Se houverem erros corrigíveis, eles serão ajustados automaticamente.
+
+3. Após o commit, a GitHub Action será acionada e o deploy será realizado na GCP.
